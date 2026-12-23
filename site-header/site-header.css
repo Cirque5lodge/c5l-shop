@@ -1,0 +1,58 @@
+/* The header from cirque5lodge.com (Lodgify), copied to the pixel so the three sites feel like one.
+   This folder is the same in c5l-guide and cirque5-lodge-shop: change one, copy it to the other.
+   The menu is a browser popover, so it needs no script: Escape or a tap outside closes it. */
+
+@font-face { font-family: "Site Header"; font-weight: 400; font-display: swap; src: url("roboto-400.woff2") format("woff2"); }
+
+.sh { position: relative; height: 116px; background: #fff; color: #312a26; font: 400 16px/20px "Site Header", Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: normal; text-shadow: none; }
+.sh a { color: inherit; text-decoration: none; }
+.sh :focus-visible { outline: 2px solid #312a26; outline-offset: 4px; border-radius: 2px; }
+.sh-logo { position: absolute; left: 32px; top: 8px; display: flex; align-items: center; height: 108px; }
+.sh-logo img { display: block; width: min(225px, 100vw - 150px); height: auto; }
+
+.sh-nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
+.sh-nav li { margin: 0; padding: 0; }
+.sh-nav li a { position: relative; display: block; }
+.sh-nav li a::after { content: ""; position: absolute; left: 0; bottom: -3px; width: 0; height: 2px; background: #312a26; transition: width .3s; }
+.sh-nav li a[aria-current]::after { width: 100%; }
+@media (hover: hover) { .sh-nav li a:hover::after { width: 100%; } }
+.sh .sh-book { padding: 11px 40px; border-radius: 6.72px; background: #312a26; color: #fff; text-align: center; transition: background-color .2s; }
+.sh .sh-book:hover { background: #27221e; }
+
+/* Three lines that turn into a cross */
+.sh-toggle { position: absolute; right: 20px; top: 40px; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sh-toggle i { position: absolute; left: 12px; top: 21.5px; width: 20px; height: 1px; background: currentColor; transition: transform .25s, opacity .15s; }
+.sh-toggle i:first-child { transform: translateY(-7.5px); }
+.sh-toggle i:last-child { transform: translateY(7.5px); }
+.sh:has(:popover-open) .sh-toggle i { opacity: 0; }
+.sh:has(:popover-open) .sh-toggle i:first-child { opacity: 1; transform: rotate(45deg); }
+.sh:has(:popover-open) .sh-toggle i:last-child { opacity: 1; transform: rotate(-45deg); }
+
+@media (min-width: 1200px) {
+  /* --sh-slot: room a page can keep for its own button, left of Book Now. The shop's bag sits there. */
+  .sh-nav { position: absolute; inset: 0 32px auto auto; display: flex; align-items: center; width: auto; height: 124px; margin: 0; padding: 0; border: 0; background: none; color: #8a8a8a; overflow: visible; }
+  .sh-nav ul { gap: 32px; margin-right: calc(32px + var(--sh-slot, 0px)); }
+  .sh-toggle { display: none; }
+}
+
+@media (max-width: 1199.98px) {
+  .sh-nav { position: absolute; inset: 116px 0 auto; width: 100%; max-width: none; height: calc(100vh - 116px); height: calc(100dvh - 116px); margin: 0; padding: 0; border: 0; border-top: 1px solid #e4e4e4; background: #fff; color: #312a26; overflow-y: auto; overscroll-behavior: contain; }
+  .sh-nav:popover-open { display: flex; flex-direction: column; align-items: center; }
+  .sh-nav ul { flex-direction: column; align-items: center; padding: 10px 0 24px; }
+  .sh-nav li a { padding: 17px 0; }
+  .sh-nav li a::after { bottom: 13px; }
+  .sh .sh-book { flex: none; margin: auto 0 max(24px, env(safe-area-inset-bottom)); padding: 9px 32px; font-size: 14px; }
+  html:has(.sh-nav:popover-open) { overflow: hidden; }
+}
+
+/* Browsers from before 2024 have no popover: the links sit in rows under the logo instead. */
+@supports not selector(:popover-open) {
+  @media (max-width: 1199.98px) {
+    .sh { height: auto; padding: 116px 24px 20px; }
+    .sh-toggle { display: none; }
+    .sh-nav { position: static; height: auto; border: 0; }
+    .sh-nav ul { flex-flow: row wrap; gap: 0 24px; padding: 0 0 8px; }
+    .sh .sh-book { display: inline-block; margin: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .sh *, .sh *::after { transition: none !important; } }

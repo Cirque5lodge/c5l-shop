@@ -42,15 +42,15 @@ h1 { font-size: clamp(1.9rem, 9.9vw, 3.25rem); white-space: nowrap; }
 .link { min-height: 2.75rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .link:hover { text-decoration-thickness: 2px; }
 
-/* The name and the bag sit on the sky */
-.top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; height: 4rem; }
-.home { display: flex; align-items: center; min-height: 2.75rem; font: 300 1.375rem/1 var(--serif); letter-spacing: -.01em; text-decoration: none; }
-.bag-button { display: flex; align-items: center; min-height: 2.75rem; padding-left: 1rem; font-weight: 500; }
-.bag-button b { margin-left: .45rem; min-width: 1.5rem; padding: 0 .4rem; background: var(--night); color: #fff; font-size: .875rem; line-height: 1.5rem; font-weight: 500; text-align: center; }
-:is(.home, .bag-button):hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+/* The bag sits in the site header (site-header/), left of Book Now, or left of the menu button on a phone */
+.sh:has(.bag-button:not([hidden])) { --sh-slot: 56px; }
+.bag-button { position: absolute; z-index: 1; top: 40px; right: 68px; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.bag-button svg { width: 1.6rem; }
+.bag-button b { position: absolute; top: .3rem; right: 0; min-width: 1.2rem; padding: 0 .3rem; border-radius: 1rem; background: #312a26; color: #fff; font-size: .75rem; line-height: 1.2rem; font-weight: 400; text-align: center; }
+@media (min-width: 1200px) { .bag-button { right: 201px; } }
 
-.hero { position: relative; height: min(84svh, 158vw); min-height: 29rem; overflow: hidden; background: #cfd9e4; }
-.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+.hero { position: relative; height: min(84svh - 116px, 158vw); min-height: 29rem; overflow: hidden; background: #cfd9e4; }
+.hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .hero .wrap { position: absolute; inset: auto 0 1.5rem; display: grid; gap: .9rem; justify-items: start; }
 
 /* Until there are real photos of the mug, the lodge's own summit opens the page */
@@ -59,16 +59,15 @@ h1 { font-size: clamp(1.9rem, 9.9vw, 3.25rem); white-space: nowrap; }
 .pictured .stitch { display: block; }
 .pictured .hero .summit { display: none; }
 .hero .summit { object-position: 47% 40%; }
-body:not(.pictured) :is(.top, .hero) { color: #fff; }
+body:not(.pictured) .hero { color: #fff; }
 body:not(.pictured) .hero { background: #26313a; }
-body:not(.pictured) .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0d1a2466, #0d1a2400 22%, #0d1a2400 55%, #0d1a2473); }
+body:not(.pictured) .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0d1a2400 50%, #0d1a2473); }
 body:not(.pictured) .hero .wrap { z-index: 1; }
 .hero p { max-width: 26rem; font-size: 1.125rem; }
-.soon .hero { height: min(100svh, 190vw); }
+.soon .hero { height: min(100svh - 116px, 190vw); }
 .soon h1 { max-width: 7em; white-space: normal; }
 body:not(.pictured) .hero .button, .door .button { background: #fff; color: var(--ink); }
 body:not(.pictured) .hero .button:hover, .door .button:hover { background: var(--ground); }
-body:not(.pictured) .bag-button b { background: #fff; color: var(--ink); }
 .stay { margin-top: 1.5rem; }
 
 .head { display: grid; gap: .5rem; }
@@ -116,10 +115,9 @@ cite { font-style: normal; }
 .door :focus-visible, footer :focus-visible { outline-color: var(--glow); }
 .door > img { width: 100%; height: 86vw; object-fit: cover; object-position: 50% 0; mask-image: linear-gradient(#000 66%, #0000 99%); }
 .door .wrap { position: relative; margin-top: -3.5rem; }
-.facts { margin-top: 1.5rem; }
-.facts div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid #ffffff24; }
-.facts dt { color: var(--glow); }
-.facts dd { color: #f3ece7; }
+.facts { margin-top: 1.5rem; color: #f3ece7; }
+.facts li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 1.25rem; align-items: center; padding: 1rem 0; border-top: 1px solid #ffffff24; }
+.facts svg { width: 2.25rem; color: var(--glow); }
 
 footer { padding: 3.5rem 0 2.5rem; color: var(--ash); font-size: .9375rem; line-height: 1.75; }
 footer .wrap { display: grid; gap: 1.25rem; }
@@ -227,10 +225,8 @@ dialog::backdrop { background: #0c1a22b3; }
   body { font-size: 1.0625rem; }
   h1 { font-size: clamp(3.75rem, 6.4vw, 6.25rem); line-height: 1; letter-spacing: -.032em; }
   h2 { font-size: clamp(2.5rem, 3.6vw, 3.5rem); }
-  .top { height: 5.5rem; }
-  .home { font-size: 1.625rem; }
-  .hero { height: min(82svh, 58vw); }
-  .soon .hero { height: 100svh; }
+  .hero { height: min(82svh - 116px, 58vw); }
+  .soon .hero { height: calc(100svh - 116px); }
   .soon .hero h1 { max-width: 7em; }
   .hero img { object-position: 50% 70%; }
   .hero .wrap { bottom: 3rem; gap: 1.5rem; }
@@ -249,8 +245,9 @@ dialog::backdrop { background: #0c1a22b3; }
   .door > img { height: 54vw; }
   .door .wrap { margin-top: -6rem; }
   .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: 2.5rem; }
-  .facts div { display: block; padding: 1rem 0 0; }
-  .facts dd { margin-top: .3rem; max-width: 15rem; }
+  .facts li { display: block; padding: 1.5rem 0 0; }
+  .facts svg { display: block; width: 2.75rem; margin-bottom: 1rem; }
+  .facts span { display: block; max-width: 15rem; }
   footer { padding: 6rem 0 3rem; }
   footer .wrap { grid-template-columns: repeat(4, 1fr); gap: 2rem var(--gap); align-items: end; }
   .crest { grid-column: span 2; width: 22rem; margin: 0; }
@@ -281,6 +278,6 @@ dialog::backdrop { background: #0c1a22b3; }
 @media (min-width: 701px) and (max-width: 959px) { .what { padding: 3.5rem 1.75rem 1rem; } .what h2 { font-size: 2.125rem; } .buy { padding: 1rem 1.75rem 1.25rem; } .specs { margin-top: 1.25rem; font-size: .9375rem; } .specs div { grid-template-columns: 5.5rem 1fr; } }
 /* A phone on its side */
 @media (min-width: 701px) and (max-height: 480px) {
-  .hero { height: 100svh; min-height: 0; } .hero img { object-position: 50% 45%; } .hero h1 { max-width: none; font-size: 2.75rem; } .hero .summit { object-position: 47% 62%; } .soon .hero h1 { max-width: none; } .hero .wrap { bottom: 1.25rem; gap: .9rem; } .top { height: 4rem; }
+  .hero, .soon .hero { height: calc(100svh - 116px); min-height: 15rem; } .hero img { object-position: 50% 45%; } .hero h1 { max-width: none; font-size: 2.75rem; } .hero .summit { object-position: 47% 62%; } .soon .hero h1 { max-width: none; } .hero .wrap { bottom: 1.25rem; gap: .9rem; }
   .item { height: calc(100dvh - 1.5rem); } .item .strip { min-height: 0; } .picks button { width: 2rem; } .what { padding: 1rem 4rem 1rem 1.75rem; } .what h2 { font-size: 1.75rem; } .buy { padding-block: .6rem; } .terms { margin-top: .3rem; }
 }

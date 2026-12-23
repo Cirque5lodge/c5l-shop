@@ -36,7 +36,7 @@ for (const a of document.querySelectorAll("[data-email]")) {
   if (!a.textContent) a.textContent = config.email;
 }
 $("lead").textContent = `${dollars(config.post.flat)} postage Australia-wide, free over ${dollars(config.post.freeOver)}`;
-$("post-line").textContent = `${dollars(config.post.flat)} anywhere in Australia, free over ${dollars(config.post.freeOver)}`;
+$("post-line").textContent = `${dollars(config.post.flat)} postage anywhere in Australia, free over ${dollars(config.post.freeOver)}`;
 $("preview-note").hidden = isLive(config) || !config.preview;
 
 let shop;
@@ -251,6 +251,7 @@ function drawBag() {
   drawTiles(sum.items);
   $("bag-count").hidden = !sum.count;
   $("bag-count").textContent = sum.count;
+  document.querySelector(".bag-button").setAttribute("aria-label", sum.count ? `Bag, ${things(sum.count)}` : "Bag");
   $("bar").classList.toggle("up", sum.count > 0);
   $("bar").inert = !sum.count;
   document.body.classList.toggle("has-bag", sum.count > 0);
